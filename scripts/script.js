@@ -1,74 +1,69 @@
-const questions = [
-    {
-        image: "./assets/img/salad.svg",
-        text: "Напечатай: Зелень",
-        alt: "Салат зелень",
-        answer: "зелень"
-    },
-    {
-        image: "./assets/img/roadRoller.svg",
-        text: "Напечатай: Каток",
-        alt: "Каток для дорог",
-        answer: "каток"
-    },
-    {
-        image: "./assets/img/tyumen.svg",
-        text: "Напечатай: Тюмень",
-        alt: "Город Тюмень",
-        answer: "тюмень"
-    },
-    {
-        image: "./assets/img/auchan.svg",
-        text: "Напечатай: Ашан",
-        alt: "Магазин Ашан",
-        answer: "ашан"
-    },
-    {
-        image: "./assets/img/iceRink.svg",
-        text: "Напечатай: Каток",
-        alt: "Каток для хоккея или коньков",
-        answer: "каток"
-    }
-]
+import {questions} from "./list-of-questions.js"
 
 let currentQuestion = 0;
 
-for (let i = questions.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const temporary = questions[i];
+function shuffleQuestions() {
+        for (let i = questions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temporary = questions[i];
 
-    questions[i] = questions[j];
-    questions[j] = temporary;
+        questions[i] = questions[j];
+        questions[j] = temporary;
+    }
 }
 
-const questionImage = document.querySelector(".questions img");
-const questionText = document.querySelector(".questions .instruction");
-const answerInput = document.querySelector(".input-form");
-const nextQuestionButton = document.querySelector(".input-button");
-const questionTip = document.querySelector(".questions .tip")
+const QUESTION_IMAGE = document.querySelector(".questions img");
+const QUESTION_TEXT = document.querySelector(".questions .instruction");
+const ANSWER_INPUT = document.querySelector(".input-form");
+const NEXT_QUESTION_BUTTON = document.querySelector(".input-button");
+const QUESTION_TIP = document.querySelector(".questions .tip")
+const CHECK_ICON = document.querySelector(".input-button img")
+const RESET_BUTTON = document.querySelector(".restart-button")
 
 function showQuestion() {
-    const question = questions[currentQuestion];
+    const QUESTION = questions[currentQuestion];
 
-    questionImage.src = question.image;
-    questionImage.alt = question.alt;
-    questionText.textContent = question.text;
-    answerInput.value = "";
+    QUESTION_IMAGE.src = QUESTION.image;
+    QUESTION_IMAGE.alt = QUESTION.alt;
+    QUESTION_TEXT.textContent = QUESTION.text;
+    ANSWER_INPUT.value = "";
+    updateChangeIcon()
+    QUESTION_TIP.textContent = ""
 }
 
 showQuestion();
 
-nextQuestionButton.addEventListener("click", function() {
-    if (answerInput.value.trim().toLowerCase() === questions[currentQuestion].answer) {
+NEXT_QUESTION_BUTTON.addEventListener("click", function() {
+    if (ANSWER_INPUT.value.trim().toLowerCase() === questions[currentQuestion].answer) {
         currentQuestion++;
 
         if (currentQuestion < questions.length) {
             showQuestion();
         } else {
-            questionText.textContent = "Все вопросы пройдены!"
+            QUESTION_TEXT.textContent = "Все вопросы пройдены!";
         }
         
     } else {
-        questionTip.textContent = "Неправильно введенный ответ, попробуйте снова!"
+        QUESTION_TIP.textContent = "Неправильно введенный ответ, попробуйте снова!";
     }
 });
+
+function updateChangeIcon() {
+    if (ANSWER_INPUT.value.trim() !== "") {
+        CHECK_ICON.src = "./assets/icons/checkMarkGreen.svg";
+    } else {
+        CHECK_ICON.src = "./assets/icons/checkMarkGray.svg";
+    }
+}
+
+ANSWER_INPUT.addEventListener("input", updateChangeIcon);
+
+function resetQuestions() {
+    shuffleQuestions();
+    currentQuestion = 0;
+    const QUESTION = questions[currentQuestion];
+    showQuestion();
+    updateChangeIcon();
+}
+
+RESET_BUTTON.addEventListener("click", resetQuestions);

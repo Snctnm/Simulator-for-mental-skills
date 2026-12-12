@@ -45,7 +45,7 @@ main {
     border: 3px solid;
     border-radius: 20px;
     width: 70%;
-
+    font-size: 42px;
 }
 
 .input-button {
