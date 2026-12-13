@@ -22,6 +22,18 @@ const CHECK_ICON = document.querySelector(".input-button img")
 const RESET_BUTTON = document.querySelector(".restart-button")
 const NAV_QUESTIONS_BUTTONS = document.querySelectorAll(".nav-question");
 
+function updateNavigation() {
+    NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
+        button.classList.toggle("current", index === currentQuestion);
+
+        button.classList.toggle(
+            "completed",
+            COMPLETED_QUESTIONS[index] && index !== currentQuestion
+        );
+    });
+
+}
+
 function showQuestion() {
     const QUESTION = questions[currentQuestion];
 
@@ -31,8 +43,10 @@ function showQuestion() {
     ANSWER_INPUT.value = "";
     updateChangeIcon()
     QUESTION_TIP.textContent = ""
+    updateNavigation();
 }
 
+shuffleQuestions();
 showQuestion();
 
 ANSWER_INPUT.addEventListener("input", () => {
@@ -41,6 +55,7 @@ ANSWER_INPUT.addEventListener("input", () => {
 
 NEXT_QUESTION_BUTTON.addEventListener("click", function() {
     if (ANSWER_INPUT.value.trim().toLowerCase() === questions[currentQuestion].answer) {
+        COMPLETED_QUESTIONS[currentQuestion] = true;
         currentQuestion++;
 
         if (currentQuestion < questions.length) {
