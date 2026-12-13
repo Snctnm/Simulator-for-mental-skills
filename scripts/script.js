@@ -31,8 +31,14 @@ function updateNavigation() {
             COMPLETED_QUESTIONS[index] && index !== currentQuestion
         );
     });
-
 }
+
+NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
+    button.addEventListener("click", () => {
+        currentQuestion = Number(button.dataset.index);
+        showQuestion();
+    });
+});
 
 function showQuestion() {
     const QUESTION = questions[currentQuestion];
