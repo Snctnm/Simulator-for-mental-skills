@@ -33,12 +33,17 @@ function showQuestion() {
 
 showQuestion();
 
+ANSWER_INPUT.addEventListener("input", () => {
+    NEXT_QUESTION_BUTTON.disabled = ANSWER_INPUT.value.trim() === "";
+});
+
 NEXT_QUESTION_BUTTON.addEventListener("click", function() {
     if (ANSWER_INPUT.value.trim().toLowerCase() === questions[currentQuestion].answer) {
         currentQuestion++;
 
         if (currentQuestion < questions.length) {
             showQuestion();
+            NEXT_QUESTION_BUTTON.disabled = true;
         } else {
             QUESTION_TEXT.textContent = "Все вопросы пройдены!";
         }
