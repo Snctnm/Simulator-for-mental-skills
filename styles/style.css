@@ -20,22 +20,36 @@ nav {
     display: flex;
     position: absolute; 
     flex-direction: column;
+    justify-content: center;
     background-color: #ffffff;
     border: 5px solid;
     border-color: #38B1C2;
-    width: 7%;
-    gap: 2vh;
+    margin-top: 5vh;
+    width: 5%;
     border-radius: 20px;
-    height: 50vh;
-    justify-content: center;
+    height: 75vh;
     align-items: center;
+    gap: 5vh;
 }
 
-nav article {
+nav button {
+    width: 4vw;
+    height: 3vw;
     border: 3px solid;
-    border-color: #969695;
-    width: 3vw;
     border-radius: 20px;
+    border-color: #969695;
+}
+
+.nav-question.completed {
+    background-color: #DAA4FA;
+}
+
+.nav-question.current {
+    background-color: #B480D3;
+}
+
+.nav-question {
+    background-color: #ffffff;
 }
 
 .questions {

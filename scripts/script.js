@@ -1,14 +1,15 @@
 import {questions} from "./list-of-questions.js"
 
 let currentQuestion = 0;
+const COMPLETED_QUESTIONS = Array(questions.length).fill(false);
 
 function shuffleQuestions() {
         for (let i = questions.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const temporary = questions[i];
+        const J = Math.floor(Math.random() * (i + 1));
+        const TEMPORARY = questions[i];
 
-        questions[i] = questions[j];
-        questions[j] = temporary;
+        questions[i] = questions[J];
+        questions[J] = TEMPORARY;
     }
 }
 
@@ -19,6 +20,7 @@ const NEXT_QUESTION_BUTTON = document.querySelector(".input-button");
 const QUESTION_TIP = document.querySelector(".questions .tip")
 const CHECK_ICON = document.querySelector(".input-button img")
 const RESET_BUTTON = document.querySelector(".restart-button")
+const NAV_QUESTIONS_BUTTONS = document.querySelectorAll(".nav-question");
 
 function showQuestion() {
     const QUESTION = questions[currentQuestion];
@@ -47,7 +49,7 @@ NEXT_QUESTION_BUTTON.addEventListener("click", function() {
         } else {
             QUESTION_TEXT.textContent = "Все вопросы пройдены!";
         }
-        
+
     } else {
         QUESTION_TIP.textContent = "Неправильно введенный ответ, попробуйте снова!";
     }
@@ -63,12 +65,10 @@ function updateChangeIcon() {
 
 ANSWER_INPUT.addEventListener("input", updateChangeIcon);
 
-function resetQuestions() {
+RESET_BUTTON.addEventListener("click", function() {
     shuffleQuestions();
     currentQuestion = 0;
     const QUESTION = questions[currentQuestion];
     showQuestion();
     updateChangeIcon();
-}
-
-RESET_BUTTON.addEventListener("click", resetQuestions);
+});
