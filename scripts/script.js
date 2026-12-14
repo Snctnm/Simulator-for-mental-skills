@@ -5,11 +5,11 @@ const COMPLETED_QUESTIONS = Array(questions.length).fill(false);
 
 function shuffleQuestions() {
         for (let i = questions.length - 1; i > 0; i--) {
-        const J = Math.floor(Math.random() * (i + 1));
-        const TEMPORARY = questions[i];
+        const j = Math.floor(Math.random() * (i + 1));
+        const temporary = questions[i];
 
-        questions[i] = questions[J];
-        questions[J] = TEMPORARY;
+        questions[i] = questions[j];
+        questions[j] = temporary;
     }
 }
 
@@ -41,23 +41,16 @@ NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
 });
 
 function showQuestion() {
-    const QUESTION = questions[currentQuestion];
+    const question = questions[currentQuestion];
 
-    QUESTION_IMAGE.src = QUESTION.image;
-    QUESTION_IMAGE.alt = QUESTION.alt;
-    QUESTION_TEXT.textContent = QUESTION.text;
+    QUESTION_IMAGE.src = question.image;
+    QUESTION_IMAGE.alt = question.alt;
+    QUESTION_TEXT.textContent = question.text;
     ANSWER_INPUT.value = "";
     updateChangeIcon()
     QUESTION_TIP.textContent = ""
     updateNavigation();
 }
-
-shuffleQuestions();
-showQuestion();
-
-ANSWER_INPUT.addEventListener("input", () => {
-    NEXT_QUESTION_BUTTON.disabled = ANSWER_INPUT.value.trim() === "";
-});
 
 NEXT_QUESTION_BUTTON.addEventListener("click", function() {
     if (ANSWER_INPUT.value.trim().toLowerCase() === questions[currentQuestion].answer) {
@@ -68,7 +61,7 @@ NEXT_QUESTION_BUTTON.addEventListener("click", function() {
             showQuestion();
             NEXT_QUESTION_BUTTON.disabled = true;
         } else {
-            QUESTION_TEXT.textContent = "Все вопросы пройдены!";
+            window.location.href = "answersTable.html";
         }
 
     } else {
@@ -84,12 +77,19 @@ function updateChangeIcon() {
     }
 }
 
-ANSWER_INPUT.addEventListener("input", updateChangeIcon);
+ANSWER_INPUT.addEventListener("input", () => {
+    NEXT_QUESTION_BUTTON.disabled = ANSWER_INPUT.value.trim() === "";
+    updateChangeIcon();
+});
 
 RESET_BUTTON.addEventListener("click", function() {
     shuffleQuestions();
+    COMPLETED_QUESTIONS.fill(false);
     currentQuestion = 0;
     const QUESTION = questions[currentQuestion];
     showQuestion();
     updateChangeIcon();
 });
+
+shuffleQuestions();
+showQuestion();
