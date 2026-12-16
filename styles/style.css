@@ -56,19 +56,19 @@ nav button {
     height: 3vw;
     border: 3px solid;
     border-radius: 20px;
-    border-color: var(--navButtons-border);
+    border-color: var(--nav-buttons-border);
 }
 
 .nav-question {
-    background-color: var(--navButtons-default-background);
+    background-color: var(--nav-buttons-default-background);
 }
 
 .nav-question.current {
-    background-color: var(--navButtons-current-background);
+    background-color: var(--nav-buttons-current-background);
 }
 
 .nav-question.completed {
-    background-color: var(--navButtons-completed-background);
+    background-color: var(--nav-buttons-completed-background);
 }
 
 .questions {
@@ -98,6 +98,7 @@ nav button {
 }
 
 .input-button {
+    background-color: var(--main-background);
     margin-left: 5%;
     border: 3px solid;
     border-radius: 20px;
