@@ -121,6 +121,14 @@ ANSWER_INPUT.addEventListener("input", () => {
     updateChangeIcon();
 });
 
+ANSWER_INPUT.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        if (!NEXT_QUESTION_BUTTON.disabled) {
+            NEXT_QUESTION_BUTTON.click();
+        }
+    }
+});
+
 RESET_BUTTON.addEventListener("click", function() {
     shuffleQuestions();
     COMPLETED_QUESTIONS.fill(false);
