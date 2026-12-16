@@ -32,10 +32,10 @@ if (ANSWERS.length === 0) {
                 <img class="question-images" src="${answer.image}" alt="Вопрос ${answer.questionNumber}">
             </td>
             <td>
-                ${highlightVowels(answer.correctAnswer)}
+                ${highlightVowels(answer.correctAnswer.toUpperCase())}
             </td>
             <td>
-                ${highlightVowels(answer.userAnswer)}
+                ${highlightVowels(answer.userAnswer.toUpperCase())}
             </td>
             <td>
                 <img class="result-icons"

@@ -64,7 +64,16 @@ function showQuestion() {
     QUESTION_IMAGE.src = question.image;
     QUESTION_IMAGE.alt = question.alt;
     QUESTION_TEXT.textContent = question.text;
-    ANSWER_INPUT.value = "";
+
+    const savedAnswer = USER_ANSWERS.find(answer => answer.questionNumber === currentQuestion + 1);
+    
+    if (savedAnswer) {
+        ANSWER_INPUT.value = savedAnswer.userAnswer;
+        NEXT_QUESTION_BUTTON.disabled = false;
+    } else {
+        ANSWER_INPUT.value = "";
+        NEXT_QUESTION_BUTTON.disabled = true;
+    }
     updateChangeIcon()
     updateNavigation();
 }
@@ -72,13 +81,21 @@ function showQuestion() {
 NEXT_QUESTION_BUTTON.addEventListener("click", function() {
     COMPLETED_QUESTIONS[currentQuestion] = true;
 
-    USER_ANSWERS.push({
+    const newAnswer = {
         questionNumber: currentQuestion + 1,
         image: QUESTION_IMAGE.src,
-        correctAnswer: questions[currentQuestion].answer.toUpperCase(),
-        userAnswer: ANSWER_INPUT.value.trim().toUpperCase(),
+        correctAnswer: questions[currentQuestion].answer,
+        userAnswer: ANSWER_INPUT.value.trim(),
         isCorrect: ANSWER_INPUT.value.trim().toLowerCase() === questions[currentQuestion].answer
-    });
+    };
+    
+    const existAnswer = USER_ANSWERS.findIndex(answer => answer.questionNumber === currentQuestion + 1);
+
+    if (existAnswer !== -1) {
+        USER_ANSWERS[existAnswer] = newAnswer;
+    } else {
+        USER_ANSWERS.push(newAnswer);
+    }
 
     currentQuestion++;
 
