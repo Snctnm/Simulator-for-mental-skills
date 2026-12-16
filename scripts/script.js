@@ -104,7 +104,7 @@ NEXT_QUESTION_BUTTON.addEventListener("click", function() {
         NEXT_QUESTION_BUTTON.disabled = true;
     } else {
         localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
-        window.location.href = "answersTable.html";
+        window.location.href = "./answersTable.html";
     }
 });
 
@@ -127,7 +127,6 @@ RESET_BUTTON.addEventListener("click", function() {
     USER_ANSWERS.length = 0;
     localStorage.removeItem("USER_ANSWERS");
     currentQuestion = 0;
-    const QUESTION = questions[currentQuestion];
     showQuestion();
     updateChangeIcon();
 });

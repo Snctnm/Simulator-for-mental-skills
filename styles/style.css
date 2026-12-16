@@ -2,15 +2,16 @@
     /* Backgrounds */
     --body-background: #57E3F7;
     --main-background: #ffffff;
-    --navButtons-default-background: #ffffff;
-    --navButtons-current-background: #B480D3;
-    --navButtons-completed-background: #DAA4FA;
+    --nav-buttons-default-background: #ffffff;
+    --nav-buttons-current-background: #B480D3;
+    --nav-buttons-completed-background: #DAA4FA;
     
     /* Borders */
     --main-border: #38B1C2;
     --nav-border: #38B1C2;
-    --table-border: #38B1C2;
-    --navButtons-border: #969695;
+    --nav-buttons-border: #969695;
+    --table-outer-border: #38B1C2;
+    --table-inner-border: #000000;
 
     /* Vowels */
     --vowels-table: #ff0000;
@@ -58,16 +59,16 @@ nav button {
     border-color: var(--navButtons-border);
 }
 
-.nav-question.completed {
-    background-color: var(--navButtons-completed-background);
+.nav-question {
+    background-color: var(--navButtons-default-background);
 }
 
 .nav-question.current {
     background-color: var(--navButtons-current-background);
 }
 
-.nav-question {
-    background-color: var(--navButtons-default-background);
+.nav-question.completed {
+    background-color: var(--navButtons-completed-background);
 }
 
 .questions {
@@ -139,8 +140,8 @@ table {
 
 th, td {
     border: none;
-    border-right: 1px solid black;
-    border-bottom: 1px solid black;
+    border-right: 1px solid var(--table-inner-border);
+    border-bottom: 1px solid var(--table-inner-border);
     padding: 12px 16px;
     font-weight: 400;
     text-align: center;

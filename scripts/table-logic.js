@@ -5,7 +5,7 @@ const TABLE_HEADERS = document.querySelectorAll("th");
 
 
 function highlightVowels(text) {
-    const vowels = /[аёуеыаоэяиюЁУЕЫАОЭЯИЮ]/g;
+    const vowels = /[аёуеыоэйяиюЁУЕЫЙАОЭЯИЮ]/g;
     return text.replace(vowels, match => `<span class="vowel">${match}</span>`);
 }
 
@@ -17,7 +17,7 @@ if (ANSWERS.length === 0) {
     T_BODY.innerHTML = `
         <tr>
             <td colspan="5" style="text-align: center;">
-                Вы ещё не прошли тест. <a href="index.html">Вернуться к тесту</a>
+                Вы ещё не прошли тест. <a href="./index.html">Вернуться к тесту</a>
             </td>
         </tr>
     `;
@@ -49,5 +49,5 @@ if (ANSWERS.length === 0) {
 
 RESET_BUTTON.addEventListener("click", function() {
     localStorage.removeItem("USER_ANSWERS");
-    window.location.href = "index.html";
+    window.location.href = "./index.html";
 });
