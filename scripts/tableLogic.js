@@ -1,5 +1,6 @@
 const ANSWERS = JSON.parse(localStorage.getItem("USER_ANSWERS")) || [];
 const tbody = document.querySelector(".results");
+const RESET_BUTTON = document.querySelector(".restart-button");
 
 if (ANSWERS.length === 0) {
     tbody.innerHTML = `
@@ -29,3 +30,8 @@ if (ANSWERS.length === 0) {
         tbody.appendChild(row);
     })
 }
+
+RESET_BUTTON.addEventListener("click", function() {
+    localStorage.removeItem("USER_ANSWERS");
+    window.location.href = "index.html";
+});
