@@ -1,9 +1,20 @@
 const ANSWERS = JSON.parse(localStorage.getItem("USER_ANSWERS")) || [];
-const tbody = document.querySelector(".results");
+const T_BODY = document.querySelector(".results");
 const RESET_BUTTON = document.querySelector(".restart-button");
+const TABLE_HEADERS = document.querySelectorAll("th");
+
+
+function highlightVowels(text) {
+    const vowels = /[аёуеыаоэяиюЁУЕЫАОЭЯИЮ]/g;
+    return text.replace(vowels, match => `<span class="vowel">${match}</span>`);
+}
+
+TABLE_HEADERS.forEach(th => {
+    th.innerHTML = highlightVowels(th.textContent);
+});
 
 if (ANSWERS.length === 0) {
-    tbody.innerHTML = `
+    T_BODY.innerHTML = `
         <tr>
             <td colspan="5" style="text-align: center;">
                 Вы ещё не прошли тест. <a href="index.html">Вернуться к тесту</a>
@@ -11,23 +22,28 @@ if (ANSWERS.length === 0) {
         </tr>
     `;
 } else {
-    tbody.innerHTML = "";
+    T_BODY.innerHTML = "";
 
     ANSWERS.forEach(answer => {
         const row =document.createElement("tr")
         row.innerHTML = `
             <td>${answer.questionNumber}</td>
-            <td><img src="${answer.image}" alt="Вопрос ${answer.questionNumber}" style="width: 50px;"></td>
-            <td>${answer.correctAnswer}</td>
-            <td>${answer.userAnswer}</td>
             <td>
-                <img 
-                src="${answer.isCorrect ? './assets/icons/checkMarkGreen.svg' : './assets/icons/x.svg'}" 
-                alt="${answer.isCorrect ? 'Верно' : 'Неверно'}" 
-                style="width: 30px;">
+                <img class="question-images" src="${answer.image}" alt="Вопрос ${answer.questionNumber}">
+            </td>
+            <td>
+                ${highlightVowels(answer.correctAnswer)}
+            </td>
+            <td>
+                ${highlightVowels(answer.userAnswer)}
+            </td>
+            <td>
+                <img class="result-icons"
+                    src="${answer.isCorrect ? './assets/icons/checkMarkGreen.svg' : './assets/icons/x.svg'}" 
+                    alt="${answer.isCorrect ? 'Верно' : 'Неверно'}">
             </td>
         `;
-        tbody.appendChild(row);
+        T_BODY.appendChild(row);
     })
 }
 

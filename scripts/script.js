@@ -57,8 +57,8 @@ NEXT_QUESTION_BUTTON.addEventListener("click", function() {
     USER_ANSWERS.push({
         questionNumber: currentQuestion + 1,
         image: QUESTION_IMAGE.src,
-        correctAnswer: questions[currentQuestion].answer,
-        userAnswer: ANSWER_INPUT.value.trim(),
+        correctAnswer: questions[currentQuestion].answer.toUpperCase(),
+        userAnswer: ANSWER_INPUT.value.trim().toUpperCase(),
         isCorrect: ANSWER_INPUT.value.trim().toLowerCase() === questions[currentQuestion].answer
     });
 
