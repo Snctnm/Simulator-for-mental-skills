@@ -65,13 +65,6 @@ nav button {
     margin-bottom: 2vh;
 }
 
-.tip {
-    font-size: 30px;
-    margin: 0;
-    margin-bottom: 2vh;
-    align-self: start;
-}
-
 .input-answer {
     display: flex;
     justify-content: flex-start;

@@ -2,6 +2,7 @@ import {questions} from "./list-of-questions.js"
 
 let currentQuestion = 0;
 const COMPLETED_QUESTIONS = Array(questions.length).fill(false);
+const USER_ANSWERS = [];
 
 function shuffleQuestions() {
         for (let i = questions.length - 1; i > 0; i--) {
@@ -17,7 +18,6 @@ const QUESTION_IMAGE = document.querySelector(".questions img");
 const QUESTION_TEXT = document.querySelector(".questions .instruction");
 const ANSWER_INPUT = document.querySelector(".input-form");
 const NEXT_QUESTION_BUTTON = document.querySelector(".input-button");
-const QUESTION_TIP = document.querySelector(".questions .tip")
 const CHECK_ICON = document.querySelector(".input-button img")
 const RESET_BUTTON = document.querySelector(".restart-button")
 const NAV_QUESTIONS_BUTTONS = document.querySelectorAll(".nav-question");
@@ -48,24 +48,28 @@ function showQuestion() {
     QUESTION_TEXT.textContent = question.text;
     ANSWER_INPUT.value = "";
     updateChangeIcon()
-    QUESTION_TIP.textContent = ""
     updateNavigation();
 }
 
 NEXT_QUESTION_BUTTON.addEventListener("click", function() {
-    if (ANSWER_INPUT.value.trim().toLowerCase() === questions[currentQuestion].answer) {
-        COMPLETED_QUESTIONS[currentQuestion] = true;
-        currentQuestion++;
+    COMPLETED_QUESTIONS[currentQuestion] = true;
 
-        if (currentQuestion < questions.length) {
-            showQuestion();
-            NEXT_QUESTION_BUTTON.disabled = true;
-        } else {
-            window.location.href = "answersTable.html";
-        }
+    USER_ANSWERS.push({
+        questionNumber: currentQuestion + 1,
+        image: QUESTION_IMAGE.src,
+        correctAnswer: questions[currentQuestion].answer,
+        userAnswer: ANSWER_INPUT.value.trim(),
+        isCorrect: ANSWER_INPUT.value.trim().toLowerCase() === questions[currentQuestion].answer
+    });
 
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        showQuestion();
+        NEXT_QUESTION_BUTTON.disabled = true;
     } else {
-        QUESTION_TIP.textContent = "Неправильно введенный ответ, попробуйте снова!";
+        localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
+        window.location.href = "answersTable.html";
     }
 });
 
@@ -85,6 +89,8 @@ ANSWER_INPUT.addEventListener("input", () => {
 RESET_BUTTON.addEventListener("click", function() {
     shuffleQuestions();
     COMPLETED_QUESTIONS.fill(false);
+    USER_ANSWERS.length = 0;
+    localStorage.removeItem("USER_ANSWERS");
     currentQuestion = 0;
     const QUESTION = questions[currentQuestion];
     showQuestion();
