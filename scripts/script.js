@@ -24,6 +24,7 @@ const NAV_QUESTIONS_BUTTONS = document.querySelectorAll(".nav-question");
 
 function updateNavigation() {
     NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
+        if (index == 5) return;
         button.classList.toggle("current", index === currentQuestion);
 
         button.classList.toggle(
@@ -35,8 +36,25 @@ function updateNavigation() {
 
 NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
     button.addEventListener("click", () => {
-        currentQuestion = Number(button.dataset.index);
-        showQuestion();
+        if (index == 5 ) {
+            if (USER_ANSWERS.length === 0) {
+                alert("Ни на один вопрос ещё не дан ответ.");
+            } else if (USER_ANSWERS.length < questions.length) {
+                const continueQuiz = confirm("Тест ещё не до конца завершён. Точно хотите перейти на таблицу результатов?");
+
+                if (continueQuiz) {
+                    localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
+                    window.location.href = "answersTable.html";
+                }
+
+            } else {
+                localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
+                window.location.href = "answersTable.html";
+            }
+        } else {
+            currentQuestion = Number(button.dataset.index);
+            showQuestion();
+        }
     });
 });
 

@@ -1,13 +1,31 @@
+:root {
+    /* Backgrounds */
+    --body-background: #57E3F7;
+    --main-background: #ffffff;
+    --navButtons-default-background: #ffffff;
+    --navButtons-current-background: #B480D3;
+    --navButtons-completed-background: #DAA4FA;
+    
+    /* Borders */
+    --main-border: #38B1C2;
+    --nav-border: #38B1C2;
+    --table-border: #38B1C2;
+    --navButtons-border: #969695;
+
+    /* Vowels */
+    --vowels-table: #ff0000;
+}
+
 body {
-    background: #57E3F7;
+    background: var(--body-background);
     font-size: 35px;
 }
 
 main {
     display: flex;
     border: 5px solid;
-    background: #ffffff;
-    border-color: #38B1C2;
+    background: var(--main-background);
+    border-color: var(--main-border);
     margin-left: 5%;
     margin-right: 5%;
     margin-top: 4%;
@@ -21,9 +39,9 @@ nav {
     position: absolute; 
     flex-direction: column;
     justify-content: center;
-    background-color: #ffffff;
+    background-color: var(--main-background);
     border: 5px solid;
-    border-color: #38B1C2;
+    border-color: var(--nav-border);
     margin-top: 5vh;
     width: 5%;
     border-radius: 20px;
@@ -37,19 +55,19 @@ nav button {
     height: 3vw;
     border: 3px solid;
     border-radius: 20px;
-    border-color: #969695;
+    border-color: var(--navButtons-border);
 }
 
 .nav-question.completed {
-    background-color: #DAA4FA;
+    background-color: var(--navButtons-completed-background);
 }
 
 .nav-question.current {
-    background-color: #B480D3;
+    background-color: var(--navButtons-current-background);
 }
 
 .nav-question {
-    background-color: #ffffff;
+    background-color: var(--navButtons-default-background);
 }
 
 .questions {
@@ -86,8 +104,7 @@ nav button {
 }
 
 .input-button:hover {
-    background-color: #F3F4F6;
-    transform: translateY(-1px);
+    transform: translateY(-4px);
 }
 
 footer {
@@ -101,6 +118,10 @@ footer {
     height: 25px;
 }
 
+.restart-button:hover {
+    transform: translateY(-4px);
+}
+
 .restart {
     width: 5vw;
     height: 5vh;
@@ -108,25 +129,35 @@ footer {
 
 table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     font-size: 48px;
+    border: 2px solid var(--table-border);
+    border-radius: 15px;
+    overflow: hidden;
 }
 
 th, td {
-    border: 2px solid #38B1C2;
+    border: none;
+    border-right: 1px solid black;
+    border-bottom: 1px solid black;
     padding: 12px 16px;
     font-weight: 400;
     text-align: center;
     vertical-align: middle;
 }
 
+th:last-child, td:last-child {
+    border-right: none;
+}
+
 th {
     text-transform: uppercase;
-    background-color: #ffffff;
+    background-color: var(--main-background);
 }
 
 .vowel {
-    color: red;
+    color: var(--vowels-table);
 }
 
 .question-images {
