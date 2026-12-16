@@ -1,16 +1,16 @@
-import {questions} from "./list-of-questions.js"
+import {QUESTIONS_CONTENT} from "./list-of-questions.js"
 
 let currentQuestion = 0;
-const COMPLETED_QUESTIONS = Array(questions.length).fill(false);
+const COMPLETED_QUESTIONS = Array(QUESTIONS_CONTENT.length).fill(false);
 const USER_ANSWERS = [];
 
 function shuffleQuestions() {
-        for (let i = questions.length - 1; i > 0; i--) {
+        for (let i = QUESTIONS_CONTENT.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        const temporary = questions[i];
+        const temporary = QUESTIONS_CONTENT[i];
 
-        questions[i] = questions[j];
-        questions[j] = temporary;
+        QUESTIONS_CONTENT[i] = QUESTIONS_CONTENT[j];
+        QUESTIONS_CONTENT[j] = temporary;
     }
 }
 
@@ -39,7 +39,7 @@ NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
         if (index == 5 ) {
             if (USER_ANSWERS.length === 0) {
                 alert("Ни на один вопрос ещё не дан ответ.");
-            } else if (USER_ANSWERS.length < questions.length) {
+            } else if (USER_ANSWERS.length < QUESTIONS_CONTENT.length) {
                 const continueQuiz = confirm("Тест ещё не до конца завершён. Точно хотите перейти на таблицу результатов?");
 
                 if (continueQuiz) {
@@ -59,7 +59,7 @@ NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
 });
 
 function showQuestion() {
-    const question = questions[currentQuestion];
+    const question = QUESTIONS_CONTENT[currentQuestion];
 
     QUESTION_IMAGE.src = question.image;
     QUESTION_IMAGE.alt = question.alt;
@@ -84,9 +84,9 @@ NEXT_QUESTION_BUTTON.addEventListener("click", function() {
     const newAnswer = {
         questionNumber: currentQuestion + 1,
         image: QUESTION_IMAGE.src,
-        correctAnswer: questions[currentQuestion].answer,
+        correctAnswer: QUESTIONS_CONTENT[currentQuestion].answer,
         userAnswer: ANSWER_INPUT.value.trim(),
-        isCorrect: ANSWER_INPUT.value.trim().toLowerCase() === questions[currentQuestion].answer
+        isCorrect: ANSWER_INPUT.value.trim().toLowerCase() === QUESTIONS_CONTENT[currentQuestion].answer
     };
     
     const existAnswer = USER_ANSWERS.findIndex(answer => answer.questionNumber === currentQuestion + 1);
@@ -99,7 +99,7 @@ NEXT_QUESTION_BUTTON.addEventListener("click", function() {
 
     currentQuestion++;
 
-    if (currentQuestion < questions.length) {
+    if (currentQuestion < QUESTIONS_CONTENT.length) {
         showQuestion();
         NEXT_QUESTION_BUTTON.disabled = true;
     } else {
