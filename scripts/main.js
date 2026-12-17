@@ -44,9 +44,8 @@ NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
         if (button.classList.contains("nav-table-of-results")) {
             if (USER_ANSWERS.length === 0) {
                 alert("Ни на один вопрос ещё не дан ответ.");
-                return
+                return;
             }
-            
             if (USER_ANSWERS.length < QUESTIONS_CONTENT.length) {
                 const shouldContinueTest = confirm("Тест ещё не до конца завершён. Точно хотите перейти на таблицу результатов?");
 
@@ -54,16 +53,15 @@ NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
                     localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
                     window.location.href = "answersTable.html";
                 }
-                return
-            } 
-            
+                return;
+            }
             localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
             window.location.href = "answersTable.html";
 
-            return
+            return;
         }
-            currentQuestion = Number(button.dataset.index);
-            showQuestion();
+        currentQuestion = Number(button.dataset.index);
+        showQuestion();
     });
 });
 
@@ -81,7 +79,7 @@ function showQuestion () {
     if (savedAnswer) {
         ANSWER_INPUT.value = savedAnswer.userAnswer;
         NEXT_QUESTION_BUTTON.disabled = false;
-    } 
+    }
     updateCheckIcon();
     updateNavigation();
 }
@@ -110,19 +108,18 @@ NEXT_QUESTION_BUTTON.addEventListener("click", function () {
     if (currentQuestion < QUESTIONS_CONTENT.length) {
         showQuestion();
         NEXT_QUESTION_BUTTON.disabled = true;
-        return
+        return;
     }
-        localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
-        window.location.href = "./answersTable.html";
+    localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
+    window.location.href = "./answersTable.html";
 });
 
 function updateCheckIcon () {
     if (ANSWER_INPUT.value.trim() !== "") {
         CHECK_ICON.src = "./assets/icons/checkMarkGreen.svg";
-        return
-    } 
-        CHECK_ICON.src = "./assets/icons/checkMarkGray.svg";
-    
+        return;
+    }
+    CHECK_ICON.src = "./assets/icons/checkMarkGray.svg";
 }
 
 ANSWER_INPUT.addEventListener("input", () => {
