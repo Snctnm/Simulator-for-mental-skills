@@ -1,4 +1,4 @@
-export const QUESTIONS_CONTENT = [
+export const quizQuestions = [
     {
         image: "./assets/img/salad.svg",
         text: "Напечатай: Зелень",

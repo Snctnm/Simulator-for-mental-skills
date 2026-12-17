@@ -1,8 +1,13 @@
-import {QUESTIONS_CONTENT} from "./list-of-questions.js"
+import {quizQuestions} from "./list-of-questions.js"
 
+const QUESTIONS_CONTENT = [...quizQuestions];
 let currentQuestion = 0;
 const COMPLETED_QUESTIONS = Array(QUESTIONS_CONTENT.length).fill(false);
 const USER_ANSWERS = [];
+
+function normalizeAnswer(value) {
+    return value.trim().toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ");
+}
 
 function shuffleQuestions() {
         for (let i = QUESTIONS_CONTENT.length - 1; i > 0; i--) {
@@ -83,10 +88,10 @@ NEXT_QUESTION_BUTTON.addEventListener("click", function() {
 
     const newAnswer = {
         questionNumber: currentQuestion + 1,
-        image: QUESTION_IMAGE.src,
+        image: QUESTIONS_CONTENT[currentQuestion].image,
         correctAnswer: QUESTIONS_CONTENT[currentQuestion].answer,
         userAnswer: ANSWER_INPUT.value.trim(),
-        isCorrect: ANSWER_INPUT.value.trim().toLowerCase() === QUESTIONS_CONTENT[currentQuestion].answer
+        isCorrect: normalizeAnswer(ANSWER_INPUT.value) === normalizeAnswer(QUESTIONS_CONTENT[currentQuestion].answer)
     };
     
     const existAnswer = USER_ANSWERS.findIndex(answer => answer.questionNumber === currentQuestion + 1);
