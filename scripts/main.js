@@ -6,7 +6,7 @@ const COMPLETED_QUESTIONS = Array(QUESTIONS_CONTENT.length).fill(false);
 const USER_ANSWERS = [];
 
 function normalizeAnswer (value) {
-    return value.trim().toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ");
+    return value.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
 function shuffleQuestions () {

@@ -17,6 +17,7 @@
     --vowels-text: #ff0000;
 }
 
+/* Desktop base CSS for overall pages*/
 *, *::before, *::after {
     box-sizing: border-box;
 }
@@ -38,6 +39,20 @@ body {
     border: 0;
 }
 
+main {
+    display: flex;
+    border: 5px solid;
+    background: var(--main-background);
+    border-color: var(--main-border);
+    margin-left: 5%;
+    margin-right: 5%;
+    margin-top: 4%;
+    border-radius: 20px;
+    justify-content: center;
+    height: 85vh;
+}
+
+/* Desktop base CSS for main page or test page*/
 nav {
     display: flex;
     position: absolute; 
@@ -68,19 +83,6 @@ nav button {
 
 .nav-question.completed {
     background-color: var(--nav-buttons-completed-background);
-}
-
-main {
-    display: flex;
-    border: 5px solid;
-    background: var(--main-background);
-    border-color: var(--main-border);
-    margin-left: 5%;
-    margin-right: 5%;
-    margin-top: 4%;
-    border-radius: 20px;
-    justify-content: center;
-    height: 85vh;
 }
 
 .questions {
@@ -144,6 +146,7 @@ footer {
     display: block;
 }
 
+/* Desktop base CSS for table of answers page*/
 table {
     width: 100%;
     border-collapse: separate;
@@ -212,6 +215,7 @@ th {
     margin-left: 0.5em;
 }
 
+/* Adaptive CSS for overall pages to Tables*/
 @media (max-width: 1024px) {
     body { font-size: 26px; }
 
@@ -233,6 +237,7 @@ th {
     table { font-size: 30px; }
 }
 
+/* Adaptive CSS for overall pages to Vertical Phones*/
 @media (max-width: 768px) {
     body { font-size: 18px; }
 
@@ -331,6 +336,7 @@ th {
     }
 }
 
+/* Adaptive CSS for overall pages to Horizontal Phones*/
 @media (max-height: 500px) and (orientation: landscape) {
     body { font-size: 14px; }
 
