@@ -90,7 +90,7 @@ if (ANSWERS.length === 0) {
         const imageCell = document.createElement("td");
         const img = document.createElement("img");
 
-        img.className = "question-images";
+        img.className = "question-images-table";
         img.src = answer.image;
         img.alt = `Вопрос ${answer.questionNumber}`;
         imageCell.appendChild(img);

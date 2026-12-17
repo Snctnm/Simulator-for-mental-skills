@@ -7,6 +7,7 @@
         <link rel="stylesheet" href="./styles/style.css">
     </head>
     <body>
+        <h1 class="screen-reader-only">Тренажер слов</h1>
         <nav>
             <button class="nav-question" data-index="0" type="button">1</button>
             <button class="nav-question" data-index="1" type="button">2</button>
@@ -17,17 +18,18 @@
         </nav> 
 
         <main>
-            <article class="questions">
-                <img src="./assets/img/salad.svg">
+            <section class="questions">
+                <img class="questions-image" src="./assets/img/salad.svg" alt="Задание">
                 <p class="instruction"></p>
 
                 <div class="input-answer">
-                    <input class="input-form" type="text" autocomplete="off" spellcheck="false">
+                    <label for="answer-input" class="screen-reader-only">Ваш ответ</label>
+                    <input id="answer-input" class="input-form" type="text" autocomplete="off" spellcheck="false">
                     <button class="input-button" disabled>
                         <img src="./assets/icons/checkMarkGray.svg" alt="Галочка выполнения">
                     </button>
                 </div>
-            </article>
+            </section>
         </main>
 
         <footer>

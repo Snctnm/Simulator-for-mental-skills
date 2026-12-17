@@ -19,7 +19,7 @@ function shuffleQuestions() {
     }
 }
 
-const QUESTION_IMAGE = document.querySelector(".questions img");
+const QUESTION_IMAGE = document.querySelector(".questions-image");
 const QUESTION_TEXT = document.querySelector(".questions .instruction");
 const ANSWER_INPUT = document.querySelector(".input-form");
 const NEXT_QUESTION_BUTTON = document.querySelector(".input-button");
@@ -29,7 +29,7 @@ const NAV_QUESTIONS_BUTTONS = document.querySelectorAll(".nav-question");
 
 function updateNavigation() {
     NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
-        if (index == 5) return;
+        if (button.classList.contains("nav-table-of-results")) return;
         button.classList.toggle("current", index === currentQuestion);
 
         button.classList.toggle(
@@ -41,7 +41,7 @@ function updateNavigation() {
 
 NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
     button.addEventListener("click", () => {
-        if (index == 5 ) {
+        if (button.classList.contains("nav-table-of-results") ) {
             if (USER_ANSWERS.length === 0) {
                 alert("Ни на один вопрос ещё не дан ответ.");
             } else if (USER_ANSWERS.length < QUESTIONS_CONTENT.length) {
@@ -94,10 +94,10 @@ NEXT_QUESTION_BUTTON.addEventListener("click", function() {
         isCorrect: normalizeAnswer(ANSWER_INPUT.value) === normalizeAnswer(QUESTIONS_CONTENT[currentQuestion].answer)
     };
     
-    const existAnswer = USER_ANSWERS.findIndex(answer => answer.questionNumber === currentQuestion + 1);
+    const existAnswerIndex = USER_ANSWERS.findIndex(answer => answer.questionNumber === currentQuestion + 1);
 
-    if (existAnswer !== -1) {
-        USER_ANSWERS[existAnswer] = newAnswer;
+    if (existAnswerIndex !== -1) {
+        USER_ANSWERS[existAnswerIndex] = newAnswer;
     } else {
         USER_ANSWERS.push(newAnswer);
     }
