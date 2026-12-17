@@ -44,22 +44,26 @@ NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
         if (button.classList.contains("nav-table-of-results")) {
             if (USER_ANSWERS.length === 0) {
                 alert("Ни на один вопрос ещё не дан ответ.");
-            } else if (USER_ANSWERS.length < QUESTIONS_CONTENT.length) {
+                return
+            }
+            
+            if (USER_ANSWERS.length < QUESTIONS_CONTENT.length) {
                 const shouldContinueTest = confirm("Тест ещё не до конца завершён. Точно хотите перейти на таблицу результатов?");
 
                 if (shouldContinueTest) {
                     localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
                     window.location.href = "answersTable.html";
                 }
+                return
+            } 
+            
+            localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
+            window.location.href = "answersTable.html";
 
-            } else {
-                localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
-                window.location.href = "answersTable.html";
-            }
-        } else {
+            return
+        }
             currentQuestion = Number(button.dataset.index);
             showQuestion();
-        }
     });
 });
 
@@ -72,13 +76,12 @@ function showQuestion () {
 
     const savedAnswer = USER_ANSWERS.find(answer => answer.questionNumber === currentQuestion + 1);
 
+    ANSWER_INPUT.value = "";
+    NEXT_QUESTION_BUTTON.disabled = true;
     if (savedAnswer) {
         ANSWER_INPUT.value = savedAnswer.userAnswer;
         NEXT_QUESTION_BUTTON.disabled = false;
-    } else {
-        ANSWER_INPUT.value = "";
-        NEXT_QUESTION_BUTTON.disabled = true;
-    }
+    } 
     updateCheckIcon();
     updateNavigation();
 }
@@ -107,18 +110,19 @@ NEXT_QUESTION_BUTTON.addEventListener("click", function () {
     if (currentQuestion < QUESTIONS_CONTENT.length) {
         showQuestion();
         NEXT_QUESTION_BUTTON.disabled = true;
-    } else {
+        return
+    }
         localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
         window.location.href = "./answersTable.html";
-    }
 });
 
 function updateCheckIcon () {
     if (ANSWER_INPUT.value.trim() !== "") {
         CHECK_ICON.src = "./assets/icons/checkMarkGreen.svg";
-    } else {
+        return
+    } 
         CHECK_ICON.src = "./assets/icons/checkMarkGray.svg";
-    }
+    
 }
 
 ANSWER_INPUT.addEventListener("input", () => {
