@@ -1,14 +1,14 @@
 const RAW_ANSWERS = localStorage.getItem("USER_ANSWERS");
 
-function loadAnswers() {
+function loadAnswers () {
     if (!RAW_ANSWERS) return [];
 
     try {
-        const parsed = JSON.parse(RAW_ANSWERS);
+        const parsedData = JSON.parse(RAW_ANSWERS);
 
-        if (!Array.isArray(parsed)) return [];
+        if (!Array.isArray(parsedData)) return [];
 
-        return parsed.filter(item =>
+        return parsedData.filter(item =>
             item && typeof item === "object" &&
             typeof item.questionNumber === "number" &&
             typeof item.correctAnswer === "string" &&
@@ -25,11 +25,11 @@ function loadAnswers() {
 }
 
 const ANSWERS = loadAnswers().sort((a, b) => a.questionNumber - b.questionNumber);
-const T_BODY = document.querySelector(".results");
+const RESULTS_TABLE_BODY = document.querySelector(".results");
 const RESET_BUTTON = document.querySelector(".restart-button");
 const TABLE_HEADERS = document.querySelectorAll("th");
 
-function highlightVowels(text) {
+function highlightVowels (text) {
     const fragment = document.createDocumentFragment();
     const vowels = /[аёуеыоэяиюЁУЕЫАОЭЯИЮ]/g;
     let lastIndex = 0;
@@ -62,7 +62,7 @@ TABLE_HEADERS.forEach(th => {
 });
 
 if (ANSWERS.length === 0) {
-    T_BODY.innerHTML = "";
+    RESULTS_TABLE_BODY.innerHTML = "";
     const row = document.createElement("tr");
     const cell = document.createElement("td");
 
@@ -76,17 +76,17 @@ if (ANSWERS.length === 0) {
     link.textContent = "Вернуться к тесту";
     cell.appendChild(link);
     row.appendChild(cell);
-    T_BODY.appendChild(row);
+    RESULTS_TABLE_BODY.appendChild(row);
 } else {
     const fragment = document.createDocumentFragment();
 
     ANSWERS.forEach(answer => {
-        const row =document.createElement("tr");
+        const row = document.createElement("tr");
         const numberCell = document.createElement("td");
 
         numberCell.textContent = String(answer.questionNumber);
         row.appendChild(numberCell);
-        
+
         const imageCell = document.createElement("td");
         const img = document.createElement("img");
 
@@ -116,11 +116,11 @@ if (ANSWERS.length === 0) {
         row.appendChild(resultCell);
         fragment.appendChild(row);
     });
-    T_BODY.innerHTML = "";
-    T_BODY.appendChild(fragment);
+    RESULTS_TABLE_BODY.innerHTML = "";
+    RESULTS_TABLE_BODY.appendChild(fragment);
 }
 
-RESET_BUTTON.addEventListener("click", function() {
+RESET_BUTTON.addEventListener("click", function () {
     localStorage.removeItem("USER_ANSWERS");
     window.location.href = "./index.html";
 });

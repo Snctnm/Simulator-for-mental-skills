@@ -1,0 +1,25 @@
+{
+  "name": "emo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Snctnm/Simulator-for-mental-skills.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Snctnm/Simulator-for-mental-skills/issues"
+  },
+  "homepage": "https://github.com/Snctnm/Simulator-for-mental-skills#readme",
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "eslint": "^10.17.0"
+  }
+}

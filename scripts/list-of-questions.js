@@ -1,4 +1,4 @@
-export const quizQuestions = [
+export const testQuestions = [
     {
         image: "./assets/img/salad.svg",
         text: "Напечатай: Зелень",
@@ -29,4 +29,4 @@ export const quizQuestions = [
         alt: "Каток для хоккея или коньков",
         answer: "каток"
     }
-]
+];

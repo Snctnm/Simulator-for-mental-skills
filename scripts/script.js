@@ -1,21 +1,21 @@
-import {quizQuestions} from "./list-of-questions.js"
+import {testQuestions} from "./list-of-questions.js";
 
-const QUESTIONS_CONTENT = [...quizQuestions];
+const QUESTIONS_CONTENT = [...testQuestions];
 let currentQuestion = 0;
 const COMPLETED_QUESTIONS = Array(QUESTIONS_CONTENT.length).fill(false);
 const USER_ANSWERS = [];
 
-function normalizeAnswer(value) {
+function normalizeAnswer (value) {
     return value.trim().toLowerCase().replace(/ё/g, "е").replace(/\s+/g, " ");
 }
 
-function shuffleQuestions() {
-        for (let i = QUESTIONS_CONTENT.length - 1; i > 0; i--) {
+function shuffleQuestions () {
+    for (let i = QUESTIONS_CONTENT.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        const temporary = QUESTIONS_CONTENT[i];
+        const temporaryQuestion = QUESTIONS_CONTENT[i];
 
         QUESTIONS_CONTENT[i] = QUESTIONS_CONTENT[j];
-        QUESTIONS_CONTENT[j] = temporary;
+        QUESTIONS_CONTENT[j] = temporaryQuestion;
     }
 }
 
@@ -23,11 +23,11 @@ const QUESTION_IMAGE = document.querySelector(".questions-image");
 const QUESTION_TEXT = document.querySelector(".questions .instruction");
 const ANSWER_INPUT = document.querySelector(".input-form");
 const NEXT_QUESTION_BUTTON = document.querySelector(".input-button");
-const CHECK_ICON = document.querySelector(".input-button img")
-const RESET_BUTTON = document.querySelector(".restart-button")
+const CHECK_ICON = document.querySelector(".input-button img");
+const RESET_BUTTON = document.querySelector(".restart-button");
 const NAV_QUESTIONS_BUTTONS = document.querySelectorAll(".nav-question");
 
-function updateNavigation() {
+function updateNavigation () {
     NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
         if (button.classList.contains("nav-table-of-results")) return;
         button.classList.toggle("current", index === currentQuestion);
@@ -41,13 +41,13 @@ function updateNavigation() {
 
 NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
     button.addEventListener("click", () => {
-        if (button.classList.contains("nav-table-of-results") ) {
+        if (button.classList.contains("nav-table-of-results")) {
             if (USER_ANSWERS.length === 0) {
                 alert("Ни на один вопрос ещё не дан ответ.");
             } else if (USER_ANSWERS.length < QUESTIONS_CONTENT.length) {
-                const continueQuiz = confirm("Тест ещё не до конца завершён. Точно хотите перейти на таблицу результатов?");
+                const shouldContinueTest = confirm("Тест ещё не до конца завершён. Точно хотите перейти на таблицу результатов?");
 
-                if (continueQuiz) {
+                if (shouldContinueTest) {
                     localStorage.setItem("USER_ANSWERS", JSON.stringify(USER_ANSWERS));
                     window.location.href = "answersTable.html";
                 }
@@ -63,7 +63,7 @@ NAV_QUESTIONS_BUTTONS.forEach((button, index) => {
     });
 });
 
-function showQuestion() {
+function showQuestion () {
     const question = QUESTIONS_CONTENT[currentQuestion];
 
     QUESTION_IMAGE.src = question.image;
@@ -71,7 +71,7 @@ function showQuestion() {
     QUESTION_TEXT.textContent = question.text;
 
     const savedAnswer = USER_ANSWERS.find(answer => answer.questionNumber === currentQuestion + 1);
-    
+
     if (savedAnswer) {
         ANSWER_INPUT.value = savedAnswer.userAnswer;
         NEXT_QUESTION_BUTTON.disabled = false;
@@ -79,11 +79,11 @@ function showQuestion() {
         ANSWER_INPUT.value = "";
         NEXT_QUESTION_BUTTON.disabled = true;
     }
-    updateChangeIcon()
+    updateCheckIcon();
     updateNavigation();
 }
 
-NEXT_QUESTION_BUTTON.addEventListener("click", function() {
+NEXT_QUESTION_BUTTON.addEventListener("click", function () {
     COMPLETED_QUESTIONS[currentQuestion] = true;
 
     const newAnswer = {
@@ -93,11 +93,11 @@ NEXT_QUESTION_BUTTON.addEventListener("click", function() {
         userAnswer: ANSWER_INPUT.value.trim(),
         isCorrect: normalizeAnswer(ANSWER_INPUT.value) === normalizeAnswer(QUESTIONS_CONTENT[currentQuestion].answer)
     };
-    
-    const existAnswerIndex = USER_ANSWERS.findIndex(answer => answer.questionNumber === currentQuestion + 1);
 
-    if (existAnswerIndex !== -1) {
-        USER_ANSWERS[existAnswerIndex] = newAnswer;
+    const existingAnswerIndex = USER_ANSWERS.findIndex(answer => answer.questionNumber === currentQuestion + 1);
+
+    if (existingAnswerIndex !== -1) {
+        USER_ANSWERS[existingAnswerIndex] = newAnswer;
     } else {
         USER_ANSWERS.push(newAnswer);
     }
@@ -113,7 +113,7 @@ NEXT_QUESTION_BUTTON.addEventListener("click", function() {
     }
 });
 
-function updateChangeIcon() {
+function updateCheckIcon () {
     if (ANSWER_INPUT.value.trim() !== "") {
         CHECK_ICON.src = "./assets/icons/checkMarkGreen.svg";
     } else {
@@ -123,7 +123,7 @@ function updateChangeIcon() {
 
 ANSWER_INPUT.addEventListener("input", () => {
     NEXT_QUESTION_BUTTON.disabled = ANSWER_INPUT.value.trim() === "";
-    updateChangeIcon();
+    updateCheckIcon();
 });
 
 ANSWER_INPUT.addEventListener("keydown", (event) => {
@@ -134,14 +134,14 @@ ANSWER_INPUT.addEventListener("keydown", (event) => {
     }
 });
 
-RESET_BUTTON.addEventListener("click", function() {
+RESET_BUTTON.addEventListener("click", function () {
     shuffleQuestions();
     COMPLETED_QUESTIONS.fill(false);
     USER_ANSWERS.length = 0;
     localStorage.removeItem("USER_ANSWERS");
     currentQuestion = 0;
     showQuestion();
-    updateChangeIcon();
+    updateCheckIcon();
 });
 
 shuffleQuestions();
